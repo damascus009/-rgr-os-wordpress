@@ -41,6 +41,17 @@ services:
       - wordpress:/var/www/html:ro
       - ./nginx-conf:/etc/nginx/conf.d:ro
     networks: [app-network]
+  cert-renewer:
+    build: ./cert-renewer
+    restart: unless-stopped
+    depends_on: [webserver-horobets]
+    pid: service:webserver-horobets
+    network_mode: none
+    environment:
+      SITE_DOMAIN: serhii-horobets.local
+    volumes:
+      - ./nginx-conf/certs:/certs
+
 volumes:
   wordpress:
   dbdata:
