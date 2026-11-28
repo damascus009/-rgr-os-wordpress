@@ -1,0 +1,9 @@
+.env
+*.key
+*.crt
+*.pem
+credentials*
+*.log
+
+*.previous
+*.new
